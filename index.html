@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nestali poklon: tajna rođendanska istraga</title>
+  <meta name="claude:search" content="Interaktivna rođendanska istraga na srpskom jeziku. Igrač otvara dosije, rešava četiri slučaja (red fotografija, skrivene reči, slagalica, ukrštenica), skuplja cifre i otključava sef. Izgled starog papirnog dosijea i spomenara.">
+  <meta name="description" content="Tajni dosije br. 0201">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#164E50">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/illustrations/ikona.png">
+  <link rel="apple-touch-icon" href="assets/illustrations/ikona.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cake/torta.css">
+  <link rel="stylesheet" href="lucky/lucky.css">
+</head>
+<body>
+  <header class="traka" id="traka">
+    <button class="traka-dugme" id="na-mapu" type="button">&larr; Mapa</button>
+    <span class="traka-broj" id="traka-broj"></span>
+    <button class="traka-dugme" id="zvuk" type="button" aria-pressed="true"></button>
+  </header>
+
+  <main id="prikaz" tabindex="-1"></main>
+  <div id="obavestenje" role="status" aria-live="polite"></div>
+  <dialog id="prozorce"></dialog>
+  <noscript>Za ovu istragu je potrebno da u pregledaču uključiš JavaScript.</noscript>
+
+  <!-- Sadržaj koji se menja -->
+  <script src="data/game-config.js"></script>
+  <script src="data/timeline-config.js"></script>
+  <script src="data/wordsearch-config.js"></script>
+  <script src="data/crossword-config.js"></script>
+  <script src="data/final-surprise.js"></script>
+  <!-- Igrice -->
+  <script src="games/drag.js"></script>
+  <script src="games/timeline.js"></script>
+  <script src="games/wordsearch.js"></script>
+  <script src="games/puzzle.js"></script>
+  <script src="games/crossword.js"></script>
+  <!-- Glavni program -->
+  <script src="script.js"></script>
+  <!-- Bonus avantura: rođendanska torta (odvojen dodatak) -->
+  <script src="data/torta-config.js"></script>
+  <script src="cake/ikonice.js"></script>
+  <script src="cake/torta.js"></script>
+  <!-- Bonus igra: Lucky Six (odvojen dodatak) -->
+  <script src="data/lucky-config.js"></script>
+  <script src="lucky/bubanj.js"></script>
+  <script src="lucky/lucky.js"></script>
+</body>
+</html>

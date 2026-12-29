@@ -1,0 +1,108 @@
+/* BONUS IGRA: LUCKY SIX. Koristi boje, fontove i dugmad iz style.css. */
+.ls-kugla{position:relative;display:inline-grid;place-items:center;width:40px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff 0,var(--s) 9%,var(--b) 44%,var(--t) 100%);color:var(--n);font:700 18px/1 var(--sans)}
+.ls-kugla i{display:grid;place-items:center;width:70%;aspect-ratio:1;border:1.5px solid;border-radius:50%;font-style:normal}
+
+/* kuglica na mapi */
+.lucky-dugme{position:relative;z-index:1;display:grid;justify-items:center;gap:7px;margin:20px auto 2px;padding:4px 14px;border:0;background:none;cursor:pointer}
+.lucky-dugme .ls-kugla{width:96px;font-size:46px;box-shadow:0 8px 14px rgb(60 40 15/.35);transition:transform .25s var(--izlaz)}
+.lucky-dugme .ls-kugla i{border-width:3px}
+.lucky-dugme small{padding:4px 12px;background:var(--svetla);box-shadow:var(--senka);font:700 16px var(--mono);color:var(--mastilo);transform:rotate(-1.5deg)}
+.lucky-dugme:active .ls-kugla{transform:scale(.94)}
+.lucky-dugme.novo .ls-kugla{animation:ls-dokotrlja 1.3s .4s var(--izlaz) both}
+.lucky-dugme.novo small{animation:ulaz .5s 1.4s var(--izlaz) both}
+@keyframes ls-dokotrlja{from{opacity:0;transform:translateX(-46vw) rotate(-540deg)}}
+
+/* terminal */
+body.ls-otvoreno{background:var(--teal-tamni)}
+#lucky-igra{max-width:560px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));color:var(--krem);outline:0}
+.ls-glava{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:52px}
+.ls-glava .ls-kugla{width:32px;font-size:15px}
+.ls-glava h1{color:#F0C96F;font-size:27px;line-height:1;text-align:center}
+.ls-zvuk{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--krem);cursor:pointer;justify-self:end}
+.ls-zvuk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#lucky-igra .dugme.svetlo{background:transparent;color:var(--krem);box-shadow:inset 0 0 0 2px #D9BE93}
+#lucky-igra .dugme:disabled{background:#355455;color:#b9c8c4;box-shadow:none;opacity:1}
+
+/* uvod */
+.ls-uvodna{display:grid;justify-items:center;align-content:center;gap:16px;min-height:calc(100svh - var(--trakaV) - 24px);text-align:center;font-size:20px;text-wrap:balance;animation:ulaz .6s var(--izlaz)}
+.ls-uvodna small{font:700 17px var(--mono);color:#F0C96F}
+.ls-uvodna h1{color:var(--krem);font-size:clamp(50px,16vw,88px);line-height:.95}
+.ls-uvodna .ls-pod{font:italic 27px/1.2 var(--serif)}
+.ls-uvodna .dugme{max-width:360px;margin-top:14px}
+.ls-trojka{display:flex;align-items:flex-end}
+.ls-trojka .ls-kugla{width:76px;font-size:34px;margin:0 -5px;box-shadow:0 10px 18px rgb(0 0 0/.4)}
+.ls-trojka .ls-kugla:nth-child(2){width:112px;font-size:52px;z-index:1}
+
+/* izbor brojeva */
+.ls-mreza{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1.5vw,9px);padding:clamp(8px,2.4vw,16px);background:#0a2a2c;border:1px solid #D9BE9355;border-radius:6px}
+.ls-mreza button{aspect-ratio:1;min-width:0;padding:0;border:2px solid transparent;border-radius:50%;background:#2b4344;color:#f1ece2;font:700 clamp(16px,4.6vw,21px)/1 var(--sans);cursor:pointer;touch-action:manipulation;transition:transform .12s,background-color .15s}
+.ls-mreza button:active{transform:scale(.88)}
+.ls-mreza [aria-pressed=true]{background:color-mix(in srgb,var(--b) 62%,#0a2a2c);border-color:color-mix(in srgb,var(--b) 70%,#fff);color:#fff;box-shadow:0 0 10px color-mix(in srgb,var(--b) 60%,transparent)}
+.ls-iznenadi{min-height:46px;margin:12px 0}
+.ls-tiket{padding:10px 10px 12px;background:#0a2a2c;border:1px solid #D9BE9355;border-radius:6px;text-align:center}
+.ls-tiket p{margin-bottom:8px;font:700 16px var(--mono)}
+.ls-red{display:flex;justify-content:center;gap:clamp(6px,2.2vw,12px)}
+.ls-mesto{display:grid;place-items:center;width:clamp(38px,11.6vw,50px);aspect-ratio:1;border:2px dashed #55716f;border-radius:50%;font:700 clamp(18px,5.4vw,23px)/1 var(--sans)}
+.ls-mesto.ima{border:2px solid #6d8785;background:#253a3b;color:#e7e2d7}
+.ls-napomena{min-height:24px;padding-top:2px;text-align:center;font-size:16px;line-height:1.3}
+
+/* izvlačenje */
+#lucky-igra.ls-igra{display:flex;flex-direction:column;height:calc(100svh - var(--trakaV));min-height:500px;max-width:860px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.ls-scena{position:relative;flex:1;min-height:0}
+.ls-scena canvas{position:absolute;inset:0;width:100%;height:100%}
+.ls-skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ls-dole{flex:none;margin-top:8px;padding:8px 10px 12px;background:#0a2a2c;border:1px solid #D9BE9355;border-radius:6px;text-align:center}
+.ls-poruka{display:grid;place-items:center;min-height:50px;font:italic 20px/1.2 var(--serif);text-wrap:balance}
+.ls-poruka.jako{color:#FFC48F;font-style:normal;font-weight:700}
+.ls-poruka.vidi{animation:ls-iskoci .4s var(--izlaz)}
+@keyframes ls-iskoci{from{opacity:0;transform:translateY(8px) scale(.94)}}
+.ls-brojaci{display:flex;justify-content:space-between;gap:10px;min-height:24px;margin:2px 4px 9px;font:700 clamp(15px,4.2vw,18px) var(--mono);white-space:nowrap}
+.ls-brojaci strong{margin:auto;color:#F0C96F;font-size:24px;line-height:1}
+.pogodjen{border-color:#FFE9B0!important;background:radial-gradient(circle at 34% 26%,#fff 0,var(--s) 9%,var(--b) 44%,var(--t) 100%)!important;color:var(--n)!important;box-shadow:0 0 0 3px #F0C96F88,0 0 16px 3px #F0C96F;animation:ls-puls .55s ease-in-out 3}
+@keyframes ls-puls{50%{transform:scale(1.2);box-shadow:0 0 0 6px #F0C96F66,0 0 28px 8px #F0C96F}}
+.ls-kraj{padding:6px 2px 2px;animation:ulaz .5s var(--izlaz)}
+.ls-kraj h2{color:#F0C96F;font-size:28px;line-height:1.05}
+.ls-kraj p{margin:8px 0 14px;font:21px/1.25 var(--serif);text-wrap:balance}
+@media(max-width:374px){.ls-mreza{margin:0 -7px;padding:7px;gap:4px}}
+.ls-dugmad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ls-dugmad .dugme{padding-inline:6px}
+@media(max-width:374px){.ls-dugmad{grid-template-columns:1fr}.ls-dugmad .dugme{min-height:46px}.ls-poruka{font-size:18px;min-height:44px}}
+
+/* jackpot: preko celog ekrana */
+#lucky-igra.ls-jackpot{position:fixed;inset:0;z-index:95;max-width:none;padding:0;overflow:hidden auto;background:radial-gradient(circle at 50% 56%,#2C8A8C 0,#164E50 38%,#082325 90%)}
+.ls-jackpot .ls-zvuk{position:absolute;top:calc(6px + env(safe-area-inset-top));right:8px;z-index:4}
+.lj-zraci{position:fixed;left:50%;top:58%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#F0C96F2e 0 9deg,transparent 9deg 24deg);animation:lj-okreni 40s linear infinite,lj-bljesak 1s ease-out;mask-image:radial-gradient(circle,#000 8%,transparent 46%);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 46%)}
+@keyframes lj-okreni{to{rotate:360deg}}
+@keyframes lj-bljesak{0%{filter:brightness(9);opacity:1}100%{filter:none}}
+.lj-konfete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.lj-okvir{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100%;padding:44px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.lj-tekst{transition:opacity .5s,transform .5s}
+.lj-tekst h1{display:flex;justify-content:center;font-size:min(15.6vw,130px,22svh);line-height:1;color:#FFD977;text-shadow:0 .035em 0 #A8521D,0 .07em 0 #7c3a10,0 .12em .2em rgb(0 0 0/.5)}
+.lj-tekst h1 span{animation:lj-upad .7s calc(var(--i)*.06s) cubic-bezier(.2,1.6,.4,1) both,lj-skok 1.1s calc(1s + var(--i)*.08s) ease-in-out infinite}
+@keyframes lj-upad{from{opacity:0;transform:translateY(-70vh) scale(2)}}
+@keyframes lj-skok{0%,50%,100%{translate:0 0}25%{translate:0 -.2em}}
+.lj-tekst p{margin-top:18px;font:700 clamp(21px,6vw,38px)/1.15 var(--serif);animation:ulaz .6s 1s var(--izlaz) both}
+.lj-poklon{position:relative;z-index:2;width:min(62vw,300px,42svh);padding:0;border:0;background:none;cursor:pointer;animation:lj-upad .8s 1.3s var(--izlaz) both,lj-zovi 1.7s 2.4s ease-in-out infinite;transition:scale .5s var(--izlaz)}
+.lj-poklon svg{display:block;width:100%;overflow:visible}
+@keyframes lj-zovi{0%,40%,100%{rotate:0deg}10%,26%{rotate:-4deg}18%,34%{rotate:4deg}}
+.lj-poziv{position:relative;z-index:2;max-width:22ch;font:700 clamp(17px,4.7vw,23px)/1.25 var(--mono);text-wrap:balance;animation:ulaz .6s 1.8s var(--izlaz) both;transition:opacity .4s}
+.lj-poklon svg *{transform-box:fill-box}
+.pk-svetlo{opacity:0;transform-origin:50% 100%;transform:scale(.6,.1);transition:1.2s .15s ease-out}
+.pk-masna,.pk-cvor,.pk-traka,.pk-poklopac{transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .4s .5s}
+/* otvaranje */
+.otvara .lj-poklon,.otvoren .lj-poklon{animation:none;scale:1.1;cursor:default}
+.otvara .lj-poziv,.otvoren .lj-poziv{visibility:hidden}
+.otvara .pk-masna,.otvara .pk-cvor,.otvara .pk-traka,.otvoren .pk-masna,.otvoren .pk-cvor,.otvoren .pk-traka{opacity:0;transition-delay:.45s,.95s}
+.otvara .pk-leva{transform:translate(-90px,70px) rotate(-70deg)}.otvara .pk-desna{transform:translate(90px,70px) rotate(70deg)}.otvara .pk-cvor{transform:translateY(-24px) scale(.4)}.otvara .pk-traka{transform:translateY(110px)}
+.podize .pk-poklopac,.otvoren .pk-poklopac{transform:translate(96px,-46px) rotate(38deg);opacity:0;transition:transform .9s var(--izlaz),opacity .5s .55s}
+.podize .pk-svetlo,.otvoren .pk-svetlo{opacity:1;transform:none}
+.otvoren .pk-svetlo{opacity:.7}
+.otvara .lj-tekst{opacity:0;transform:scale(.9)}
+.lj-poruka{position:absolute;left:14px;right:14px;top:50%;z-index:4;transform:translateY(-108%);pointer-events:none}
+.lj-poruka h1{color:#FFD977;font-size:clamp(38px,11.6vw,82px);line-height:1;text-shadow:0 .06em .3em rgb(0 0 0/.6)}
+.lj-poruka p{margin:16px auto 0;max-width:16ch;font:700 clamp(27px,7.8vw,46px)/1.16 var(--serif);text-shadow:0 .06em .4em rgb(0 0 0/.75);text-wrap:balance}
+.lj-poruka.izlazi{animation:lj-izlazi 1.6s var(--izlaz)}
+@keyframes lj-izlazi{from{opacity:0;transform:translateY(30%) scale(.12)}}
+.otvoren .lj-tekst{opacity:0}
+.odmah *{transition:none!important}
+.lj-izlaz{position:absolute;z-index:4;bottom:calc(4px + env(safe-area-inset-bottom));color:var(--krem);font-size:16px;animation:ulaz .8s}
