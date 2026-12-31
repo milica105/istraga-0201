@@ -101,6 +101,8 @@ body.ls-otvoreno{background:var(--teal-tamni)}
 .lj-poruka{position:absolute;left:14px;right:14px;top:50%;z-index:4;transform:translateY(-108%);pointer-events:none}
 .lj-poruka h1{color:#FFD977;font-size:clamp(38px,11.6vw,82px);line-height:1;text-shadow:0 .06em .3em rgb(0 0 0/.6)}
 .lj-poruka p{margin:16px auto 0;max-width:16ch;font:700 clamp(27px,7.8vw,46px)/1.16 var(--serif);text-shadow:0 .06em .4em rgb(0 0 0/.75);text-wrap:balance}
+/* trag ispod poruke; ne pomera ništa drugo */
+.lj-trag{position:absolute;left:50%;top:calc(100% - 1px);width:clamp(40px,12.5vw,68px);margin-left:calc(clamp(40px,12.5vw,68px)/-2)}
 .lj-poruka.izlazi{animation:lj-izlazi 1.6s var(--izlaz)}
 @keyframes lj-izlazi{from{opacity:0;transform:translateY(30%) scale(.12)}}
 .otvoren .lj-tekst{opacity:0}

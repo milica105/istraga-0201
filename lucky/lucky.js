@@ -188,7 +188,7 @@
       <div class="lj-okvir"><div class="lj-tekst" id="lj-tekst"><h1 aria-label="${esc(J.naslov)}">${[...J.naslov].map((z, i) => `<span aria-hidden="true" style="--i:${i}">${esc(z)}</span>`).join("")}</h1><p>${esc(J.tekst)}</p></div>
       <div class="lj-poruka" id="lj-poruka" role="status"></div>
       <button type="button" class="lj-poklon" id="lj-poklon" aria-label="Otvori poklon">${POKLON}</button><p class="lj-poziv" id="lj-poziv">${esc(J.poziv)}</p></div>`);
-    const buket = pustiKonfete($("#lj-konfete")), poruka = (nova) => { $("#lj-poruka").innerHTML = `<h1>${esc(J.cestitamo)}</h1><p>${esc(J.nagrada)}</p>`; if (nova) $("#lj-poruka").classList.add("izlazi"); };
+    const buket = pustiKonfete($("#lj-konfete")), poruka = (nova) => { $("#lj-poruka").innerHTML = `<h1>${esc(J.cestitamo)}</h1><p>${esc(J.nagrada)}</p><img class="lj-trag" src="lucky/jordan.svg" alt="Jordan">`; if (nova) $("#lj-poruka").classList.add("izlazi"); };
     const izlaz = () => { if ($("#lj-izlaz")) return; $(".lj-okvir").insertAdjacentHTML("beforeend", `<button type="button" class="link lj-izlaz" id="lj-izlaz">Nazad na mapu</button>`); $("#lj-izlaz").onclick = zatvori; };
     if (poceo) { kutija.classList.add("otvoren", "odmah"); poruka(false); izlaz(); return; }   // osvežena stranica: poruka ostaje
     Z.jackpot();
